@@ -4,16 +4,16 @@
 
 |   Info      |        Description     |
 | ----------- | ---------------------- |
-| TeamID      |        Team-000        |
-| TeamName    |         sample         |
-| Captain     |       Abdu Alawini     |
-| Captain     |  alawini@illinois.edu  |
-| Member1     |        Kevin Pei       |
-| Member1     |  kevin2@illinois.edu   |
-| Member2     |                        |
-| Member2     |                        |
-| Member3     |                        |
-| Member3     |                        |
+| TeamID      |        Team-007        |
+| TeamName    |         rick           |
+| Captain     |    Sreeansh Vakiti     |
+| Captain     |  vakiti2@illinois.edu  |
+| Member1     |       Rick Sun         |
+| Member1     |  rsun30@illinois.edu   |
+| Member2     |   Srihan Gullapalli    |
+| Member2     |  sgull3@illinois.edu   |
+| Member3     |     Adi Chalasani      |
+| Member3     |   adic3@illinois.edu   |
 
 ## Project Information
 
