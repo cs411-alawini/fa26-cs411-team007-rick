@@ -6,14 +6,14 @@
 | ----------- | ---------------------- |
 | TeamID      |        Team-007        |
 | TeamName    |         rick           |
-| Captain     |    Sreeansh Vakiti     |
-| Captain     |  vakiti2@illinois.edu  |
+| Captain     |     Adi Chalasani      |
+| Captain     |  adic3@illinois.edu    |
 | Member1     |       Rick Sun         |
 | Member1     |  rsun30@illinois.edu   |
 | Member2     |   Srihan Gullapalli    |
 | Member2     |  sgull3@illinois.edu   |
-| Member3     |     Adi Chalasani      |
-| Member3     |   adic3@illinois.edu   |
+| Member3     |     Sreeansh Vakiti    |
+| Member3     |  vakiti2@illinois.edu  |
 
 ## Project Information
 
