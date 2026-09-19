@@ -20,7 +20,7 @@ Our first data source is from the Bureau of Transportation Statistics, specifica
 
 [https://www.bts.gov/browse-statistical-products-and-data/bts-publications/airline-service-quality-performance-234-time](https://www.bts.gov/browse-statistical-products-and-data/bts-publications/airline-service-quality-performance-234-time)
 
-	Our second data source is from the National Centers for Environmental Information, specifically Global Historical Climatiology Network Hourly. This dataset is available in PSV format and contains temperature, precipitation, wind speed, visibility, humidity, and other weather conditions. We will use around 10 attributes and 10,000+ hourly weather records. 
+Our second data source is from the National Centers for Environmental Information, specifically Global Historical Climatiology Network Hourly. This dataset is available in PSV format and contains temperature, precipitation, wind speed, visibility, humidity, and other weather conditions. We will use around 10 attributes and 10,000+ hourly weather records. 
 
 [https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
 
