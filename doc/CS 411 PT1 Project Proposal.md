@@ -1,6 +1,7 @@
   
 **1\. Project Title**  
-Flight Delay Analytics 
+
+**Flight Delay Analytics** 
 
 **2\. Project Summary**
 
