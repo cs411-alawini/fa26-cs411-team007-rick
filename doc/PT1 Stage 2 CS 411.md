@@ -2,7 +2,7 @@
 
 **Relational Schema**
 
-```json
+```
 AIRLINE(
     AirlineID:INT [PK],
     AirlineCode:VARCHAR,
