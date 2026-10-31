@@ -1,6 +1,7 @@
 
 
 **DDL Commands**  
+```sql
 CREATE TABLE AIRLINE (  
     AirlineID     INT PRIMARY KEY,  
     AirlineCode   VARCHAR(10)  NOT NULL UNIQUE,  
@@ -106,4 +107,4 @@ CREATE TABLE SAVED\_ROUTE (
     FOREIGN KEY (DestinationAirportID) REFERENCES AIRPORT(AirportID),  
     FOREIGN KEY (PreferredAirlineID)   REFERENCES AIRLINE(AirlineID) ON DELETE SET NULL  
 );
-
+```
