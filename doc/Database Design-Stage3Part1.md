@@ -1,4 +1,4 @@
-**Note:** The advanced queries are in `Advanced Queries for Stage 3 Part 1.pdf` and the indexing analysis is in `Stage 3 Part2.pdf`, both in this doc folder.
+**Note:** The advanced queries are in `Advanced Queries for Stage 3 Part 1.pdf` and the indexing analysis is in `Stage 3 Part2.pdf`, both in this doc folder. The proof of connection to database and the counts of database are also attached as pngs in docs folder.
 
 **DDL Commands**  
 ```sql
