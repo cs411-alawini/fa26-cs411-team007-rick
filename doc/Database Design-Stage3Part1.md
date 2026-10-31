@@ -1,4 +1,5 @@
-
+- Advanced queries: [Advanced Queries for Stage 3 Part 1.pdf](Advanced%20Queries%20for%20Stage%203%20Part%201.pdf)
+- Indexing analysis: [Stage 3 Part2.pdf](Stage%203%20Part2.pdf)
 
 **DDL Commands**  
 ```sql
