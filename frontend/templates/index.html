@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101d31" />
+  <title>Flight Delay Analytics | CS 411</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon" aria-hidden="true">✈</div>
+        <div><span class="brand-title">Flight Delay Analytics</span><span class="brand-sub">CS 411 · Team 007</span></div>
+      </div>
+      <div id="connection-status" class="connection"><span class="status-dot"></span><span>Checking database…</span></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">HISTORICAL FLIGHT INTELLIGENCE</div>
+          <h1 id="hero-title">Make smarter travel decisions with real flight data.</h1>
+          <p>Explore historical flight activity, arrival delays, and on-time performance by airline and route. All results come directly from our MySQL database.</p>
+          <a href="#search" class="hero-link">Explore flight records <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="plane">✈</div><div class="airport-label label-a">ORD</div><div class="airport-label label-b">LAX</div>
+          <div class="route-line"></div>
+        </div>
+      </section>
+
+      <section class="overview" aria-label="Database overview">
+        <div class="section-heading"><h2>Dataset overview</h2><p>Live counts from Cloud SQL</p></div>
+        <div class="stat-grid">
+          <article class="stat"><span class="stat-icon">✈</span><span class="stat-label">Flight records</span><strong id="count-flights">—</strong><span class="stat-foot">FLIGHT table</span></article>
+          <article class="stat"><span class="stat-icon">◷</span><span class="stat-label">Flight delay causes</span><strong id="count-delays">—</strong><span class="stat-foot">FLIGHT_DELAY table</span></article>
+          <article class="stat"><span class="stat-icon">☁</span><span class="stat-label">Weather observations</span><strong id="count-weather">—</strong><span class="stat-foot">WEATHER_OBSERVATION table</span></article>
+        </div>
+      </section>
+
+      <section id="search" class="search-section" aria-labelledby="search-title">
+        <div class="section-heading"><div><h2 id="search-title">Search historical flights</h2><p>Filter by route or airline to retrieve records from the database.</p></div><span class="data-pill">LIVE MYSQL QUERY</span></div>
+        <form id="search-form" class="search-form">
+          <div class="field"><label for="origin">Origin airport</label><input id="origin" name="origin" list="airport-options" placeholder="e.g. ORD" autocomplete="off" maxlength="10" /></div>
+          <div class="field"><label for="destination">Destination airport</label><input id="destination" name="destination" list="airport-options" placeholder="e.g. LAX" autocomplete="off" maxlength="10" /></div>
+          <datalist id="airport-options"></datalist>
+          <div class="field"><label for="airline">Airline</label><select id="airline" name="airline"><option value="">All airlines</option></select></div>
+          <button type="submit" id="submit-search" class="search-button">Search flights <span aria-hidden="true">→</span></button>
+          <button type="button" id="reset-search" class="reset-button">Clear filters</button>
+        </form>
+        <div id="error-message" role="alert" class="error-message" hidden></div>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title">
+        <div class="section-heading"><div><h2 id="results-title">Flight performance</h2><p id="results-caption">Loading flight records…</p></div><span class="utc-label">Times in UTC</span></div>
+        <div class="result-stats">
+          <article class="result-stat"><span>Matching flights</span><strong id="result-total">—</strong></article>
+          <article class="result-stat"><span>Avg. arrival delay</span><strong id="result-delay">—</strong></article>
+          <article class="result-stat"><span>On-time arrival rate</span><strong id="result-ontime">—</strong></article>
+          <article class="result-stat"><span>Cancellation rate</span><strong id="result-cancel">—</strong></article>
+        </div>
+        <div class="table-card"><div class="table-scroll">
+          <table><thead><tr><th>Flight</th><th>Airline</th><th>Route</th><th>Date</th><th>Scheduled departure</th><th>Arrival delay</th><th>Status</th></tr></thead>
+            <tbody id="flight-rows"><tr><td colspan="7" class="empty-row">Loading results…</td></tr></tbody>
+          </table></div></div>
+        <p class="table-note">Showing up to 25 most recent matching records. On-time means an arrival delay under 15 minutes, among non-cancelled flights with an arrival-delay value.</p>
+      </section>
+    </main>
+    <footer>Flight Delay Analytics · CS 411 Stage 4 Checkpoint 1 · Historical data is not a prediction of future flight performance.</footer>
+  </div>
+</body>
+</html>
