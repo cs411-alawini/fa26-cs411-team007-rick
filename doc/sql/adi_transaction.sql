@@ -1,0 +1,1 @@
+-- Adi: WEATHER_IMPACT table + transaction queries
