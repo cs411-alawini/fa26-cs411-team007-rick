@@ -1,1 +1,1 @@
-// Rick: search feature JS. Only Rick edits this file.
+// Rick: search feature JS.
