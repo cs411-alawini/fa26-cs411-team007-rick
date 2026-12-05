@@ -7,6 +7,16 @@
   <title>Flight Delay Analytics | CS 411</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reliability.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/weather.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+  <script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/reliability.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/weather.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -41,6 +51,8 @@
         </div>
       </section>
 
+      {% include "partials/_map.html" %}
+
       <section id="search" class="search-section" aria-labelledby="search-title">
         <div class="section-heading"><div><h2 id="search-title">Search historical flights</h2><p>Filter by route or airline to retrieve records from the database.</p></div><span class="data-pill">LIVE MYSQL QUERY</span></div>
         <form id="search-form" class="search-form">
@@ -68,6 +80,10 @@
           </table></div></div>
         <p class="table-note">Showing up to 25 most recent matching records. On-time means an arrival delay under 15 minutes, among non-cancelled flights with an arrival-delay value.</p>
       </section>
+      {% include "partials/_search.html" %}
+      {% include "partials/_reliability.html" %}
+      {% include "partials/_weather.html" %}
+      {% include "partials/_admin.html" %}
     </main>
     <footer>Flight Delay Analytics · CS 411 Stage 4 Checkpoint 1 · Historical data is not a prediction of future flight performance.</footer>
   </div>

@@ -7,45 +7,23 @@ import os
 import re
 
 import pymysql
-from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
 
-load_dotenv()
+from db import query_all, query_one
+from routes.search import bp as search_bp
+from routes.reliability import bp as reliability_bp
+from routes.weather import bp as weather_bp
+from routes.admin_flights import bp as admin_flights_bp
+from routes.route_stats import bp as route_stats_bp
+from routes.map_data import bp as map_data_bp
 
 app = Flask(__name__)
 
+for blueprint in (search_bp, reliability_bp, weather_bp,
+                  admin_flights_bp, route_stats_bp, map_data_bp):
+    app.register_blueprint(blueprint)
+
 AIRPORT_CODE_RE = re.compile(r"^[A-Za-z0-9]{2,10}$")
-
-
-def get_db_connection():
-    """Open a connection through the persistent Cloud SQL Auth Proxy."""
-    return pymysql.connect(
-        host=os.getenv("DB_HOST", "127.0.0.1"),
-        port=int(os.getenv("DB_PORT", "9470")),
-        user=os.getenv("DB_USER", "team"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "flight_analytics_db"),
-        charset="utf8mb4",
-        cursorclass=pymysql.cursors.DictCursor,
-        connect_timeout=8,
-        read_timeout=30,
-        autocommit=True,
-    )
-
-
-def query_all(sql, parameters=()):
-    connection = get_db_connection()
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute(sql, parameters)
-            return cursor.fetchall()
-    finally:
-        connection.close()
-
-
-def query_one(sql, parameters=()):
-    rows = query_all(sql, parameters)
-    return rows[0] if rows else None
 
 
 @app.get("/")
