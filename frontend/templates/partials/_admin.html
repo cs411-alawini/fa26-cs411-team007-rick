@@ -1,1 +1,256 @@
-<!-- Srihan: admin section. Wrap it in <section id="admin-section">. -->
+
+
+    <section id="admin-section" class="search-section" aria-labelledby="admin-title">
+
+        <div class="section-heading">
+          <div>
+            <h2 id="admin-title">Manage flights</h2>
+            <p>Add or correct historical flight records and view live route statistics.</p>
+          </div>
+          <span class="data-pill">LIVE MYSQL</span>
+        </div>
+      
+        <div class="field admin-token">
+          <label for="admin-token">Admin token (if configured)</label>
+          <input id="admin-token" type="password" autocomplete="off" />
+        </div>
+      
+        <form id="admin-lookup" class="admin-actions">
+          <div class="field">
+            <label for="admin-id">Flight ID</label>
+            <input id="admin-id" inputmode="numeric" pattern="[0-9]+" required />
+          </div>
+      
+          <button class="reset-button" type="submit">Find flight</button>
+      
+          <button class="reset-button" type="button" id="admin-recent">
+            Browse recent flights
+          </button>
+        </form>
+      
+        <div id="admin-list-wrap" class="admin-list" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Flight</th>
+                <th>Route</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-list"></tbody>
+          </table>
+        </div>
+      
+        <h3 id="admin-form-title">Add a flight</h3>
+      
+        <form id="admin-form">
+      
+          <datalist id="admin-airports"></datalist>
+      
+          <div class="admin-grid">
+      
+            <div class="field">
+              <label for="admin-AirlineID">Airline</label>
+              <select id="admin-AirlineID" name="AirlineID" required>
+                <option value="">Choose airline</option>
+              </select>
+            </div>
+      
+            <div class="field">
+              <label for="admin-Origin">Origin airport</label>
+              <input id="admin-Origin" name="Origin"
+                     type="text" maxlength="10"
+                     list="admin-airports" autocomplete="off" required />
+            </div>
+      
+            <div class="field">
+              <label for="admin-Destination">Destination airport</label>
+              <input id="admin-Destination" name="Destination"
+                     type="text" maxlength="10"
+                     list="admin-airports" autocomplete="off" required />
+            </div>
+      
+            <div class="field">
+              <label for="admin-FlightNumber">Flight number</label>
+              <input id="admin-FlightNumber" name="FlightNumber"
+                     type="text" maxlength="10" />
+            </div>
+      
+            <div class="field">
+              <label for="admin-FlightDate">Flight date</label>
+              <input id="admin-FlightDate" name="FlightDate"
+                     type="date" required />
+            </div>
+      
+            <div class="field">
+              <label for="admin-ScheduledDepartureUTC">
+                Scheduled departure (UTC)
+              </label>
+              <input id="admin-ScheduledDepartureUTC"
+                     name="ScheduledDepartureUTC"
+                     type="datetime-local" step="1" />
+            </div>
+      
+            <div class="field">
+              <label for="admin-ArrivalDelayMinutes">
+                Arrival delay (minutes)
+              </label>
+              <input id="admin-ArrivalDelayMinutes"
+                     name="ArrivalDelayMinutes"
+                     type="number" step="1" />
+            </div>
+      
+            <div class="field">
+              <label for="admin-Cancelled">Cancelled</label>
+              <input id="admin-Cancelled" name="Cancelled" type="checkbox" />
+            </div>
+      
+          </div>
+      
+          <details>
+      
+            <summary>Additional flight details</summary>
+      
+            <div class="admin-grid">
+      
+              <div class="field">
+                <label for="admin-TailNumber">Tail number</label>
+                <input id="admin-TailNumber" name="TailNumber"
+                       type="text" maxlength="10" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-ActualDepartureUTC">
+                  Actual departure (UTC)
+                </label>
+                <input id="admin-ActualDepartureUTC"
+                       name="ActualDepartureUTC"
+                       type="datetime-local" step="1" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-ScheduledArrivalUTC">
+                  Scheduled arrival (UTC)
+                </label>
+                <input id="admin-ScheduledArrivalUTC"
+                       name="ScheduledArrivalUTC"
+                       type="datetime-local" step="1" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-ActualArrivalUTC">
+                  Actual arrival (UTC)
+                </label>
+                <input id="admin-ActualArrivalUTC"
+                       name="ActualArrivalUTC"
+                       type="datetime-local" step="1" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-DepartureDelayMinutes">
+                  Departure delay (minutes)
+                </label>
+                <input id="admin-DepartureDelayMinutes"
+                       name="DepartureDelayMinutes"
+                       type="number" step="1" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-CancellationCode">Cancellation code</label>
+                <input id="admin-CancellationCode" name="CancellationCode"
+                       type="text" maxlength="5" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-Diverted">Diverted</label>
+                <input id="admin-Diverted" name="Diverted" type="checkbox" />
+              </div>
+      
+              <div class="field">
+                <label for="admin-DistanceMiles">Distance (miles)</label>
+                <input id="admin-DistanceMiles" name="DistanceMiles"
+                       type="number" step="1" min="0" />
+              </div>
+      
+            </div>
+      
+          </details>
+      
+          <div class="admin-actions">
+      
+            <button class="search-button" id="admin-save" type="submit">
+              Add flight
+            </button>
+      
+            <button class="reset-button" id="admin-new" type="button">
+              New flight
+            </button>
+      
+            <button class="reset-button admin-delete"
+                    id="admin-delete" type="button" disabled>
+              Delete selected flight
+            </button>
+      
+          </div>
+      
+        </form>
+      
+        <p id="admin-message" role="status" aria-live="polite"></p>
+      
+        <div class="admin-stats">
+      
+          <h3>Live route statistics</h3>
+      
+          <p>
+            Counts are maintained by MySQL triggers.
+            Delayed means noncancelled and at least 15 minutes late on arrival.
+          </p>
+      
+          <form id="admin-stats-form" class="admin-actions">
+      
+            <div class="field">
+              <label for="admin-stat-origin">Origin</label>
+              <input id="admin-stat-origin" list="admin-airports"
+                     maxlength="10" required />
+            </div>
+      
+            <div class="field">
+              <label for="admin-stat-destination">Destination</label>
+              <input id="admin-stat-destination" list="admin-airports"
+                     maxlength="10" required />
+            </div>
+      
+            <button class="reset-button" type="submit">
+              View statistics
+            </button>
+      
+          </form>
+      
+          <p id="admin-stats-label" aria-live="polite">
+            Choose a route to see its counts.
+          </p>
+      
+          <div class="stat-grid">
+      
+            <article class="stat">
+              <span class="stat-label">Total flights</span>
+              <strong id="admin-total">—</strong>
+            </article>
+      
+            <article class="stat">
+              <span class="stat-label">Delayed flights</span>
+              <strong id="admin-delayed">—</strong>
+            </article>
+      
+            <article class="stat">
+              <span class="stat-label">Cancelled flights</span>
+              <strong id="admin-cancelled">—</strong>
+            </article>
+      
+          </div>
+      
+        </div>
+      
+      </section>

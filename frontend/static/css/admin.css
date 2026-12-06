@@ -1,1 +1,73 @@
-/* Srihan: admin styles. Prefix classes with .admin- to avoid clashes. */
+
+
+#admin-section .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin: 15px 0;
+}
+
+#admin-section .admin-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    margin: 15px 0;
+}
+
+#admin-section .admin-actions .field {
+    flex: 1;
+    min-width: 125px;
+}
+
+#admin-section .admin-token {
+    max-width: 320px;
+}
+
+#admin-section .admin-grid input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+}
+
+#admin-section .admin-delete {
+    color: #ad3448;
+}
+
+#admin-section button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#admin-section .admin-stats {
+    border-top: 1px solid #e7ecf4;
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+#admin-section .admin-list {
+    overflow-x: auto;
+}
+
+#admin-section .admin-list table {
+    min-width: 550px;
+}
+
+#admin-section #admin-message {
+    color: #1e8248;
+    font-size: 13px;
+    min-height: 1em;
+}
+
+#admin-section #admin-message.admin-error {
+    color: #ac3a2c;
+}
+
+#admin-section details {
+    margin: 12px 0;
+}
+
+#admin-section summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
