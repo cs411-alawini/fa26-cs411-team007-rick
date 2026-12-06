@@ -1,1 +1,20 @@
-<!-- Adi: weather section. Wrap it in <section id="weather-section">. -->
+<section id="weather-section" class="results-section" aria-labelledby="weather-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="weather-title">Weather insights</h2>
+      <p id="weather-caption">How weather looks before late or cancelled departures at each airport.</p>
+    </div>
+    <button type="button" id="weather-refresh" class="search-button">Refresh insights</button>
+  </div>
+  <div id="weather-error" role="alert" class="error-message" hidden></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr>
+        <th>Airport</th><th>Late flights</th><th>Delay rate</th><th>Avg temp</th>
+        <th>Avg wind</th><th>Avg visibility</th><th>Avg precip</th>
+      </tr></thead>
+      <tbody id="weather-rows"><tr><td colspan="7" class="empty-row">Loading weather insights…</td></tr></tbody>
+    </table>
+  </div></div>
+  <p class="table-note">Weather is averaged over the hour before each late (15+ min) or cancelled departure. Flagged airports have a delay rate above the overall average.</p>
+</section>
