@@ -1,1 +1,20 @@
-<!-- Sreeansh: map section. Wrap it in <section id="map-section">. -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<section id="map-section" class="map-section" aria-labelledby="map-title">
+  <h2 id="map-title">Airport reliability map</h2>
+  <p class="map-intro">Explore historical departures. Select an airport to use it as your search origin.</p>
+  <p id="map-status" role="status">Loading airport data…</p>
+  <div class="map-legend" aria-label="Map legend">
+    <span><i class="map-high"></i> 85–100</span>
+    <span><i class="map-mid"></i> 70–84.9</span>
+    <span><i class="map-low"></i> Below 70</span>
+    <span><i class="map-unrated"></i> Unrated</span>
+    <span>Larger dots mean more flights</span>
+  </div>
+  <div class="map-layout">
+    <svg id="map-chart" viewBox="0 0 960 560" role="group" aria-label="United States airports"></svg>
+    <div id="map-details" class="map-details" aria-live="polite">
+      Hover over or focus an airport to see its stats.
+    </div>
+  </div>
+</section>
