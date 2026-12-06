@@ -11,3 +11,19 @@ CREATE TABLE WEATHER_IMPACT (
     ComputedAt     DATETIME NOT NULL,
     FOREIGN KEY (AirportID) REFERENCES AIRPORT(AirportID) ON DELETE CASCADE
 );
+
+# first transaction advanced query modified from Stage 3 Advanced Query 3
+SELECT a.AirportID,
+       COUNT(*)                       AS LateFlights,
+       ROUND(AVG(w.Temperature), 2)   AS AvgTempC,
+       ROUND(AVG(w.WindSpeed), 2)     AS AvgWindSpeed,
+       ROUND(AVG(w.Visibility), 2)    AS AvgVisibility,
+       ROUND(AVG(w.Precipitation), 2) AS AvgPrecip
+FROM FLIGHT f
+JOIN AIRPORT a ON f.OriginAirportID = a.AirportID
+JOIN AIRPORT_WEATHER_STATION aws ON aws.AirportID = a.AirportID AND aws.IsPrimary = 1
+JOIN WEATHER_OBSERVATION w ON w.StationID = aws.StationID
+     AND w.ObservationTime >= f.ScheduledDepartureUTC - INTERVAL 1 HOUR
+     AND w.ObservationTime <  f.ScheduledDepartureUTC
+WHERE f.Cancelled = 1 OR f.ArrivalDelayMinutes >= 15
+GROUP BY a.AirportID;
