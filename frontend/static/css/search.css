@@ -1,1 +1,4 @@
-/* Rick: search styles. Prefix classes with .search- to avoid clashes. */
+#keyword-section{margin-top:37px}
+.kw-form{display:grid;grid-template-columns:1fr auto;align-items:end;gap:13px;margin-bottom:17px}
+.kw-msg{border:1px solid #dce6f5;background:#f2f7fd;color:#2b4a72;padding:13px 15px;border-radius:9px;font-size:13px}
+@media(max-width:720px){.kw-form{grid-template-columns:1fr}}

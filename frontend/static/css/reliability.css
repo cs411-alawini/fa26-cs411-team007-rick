@@ -1,1 +1,9 @@
-/* Rick: reliability styles. Prefix classes with .reliability- to avoid clashes. */
+#reliability-section{margin-top:37px}
+.rel-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:13px;margin-bottom:17px}
+.rel-msg{border:1px solid #dce6f5;background:#f2f7fd;color:#2b4a72;padding:13px 15px;border-radius:9px;font-size:13px}
+.rel-subhead{font-size:15px;margin:22px 0 12px}
+.rel-label{display:inline-flex;border-radius:100px;padding:5px 9px;font-size:10px;font-weight:800;text-transform:capitalize}
+.rel-reliable{background:#e8f7ee;color:#1e8248}
+.rel-mixed{background:#fff6e0;color:#8a6212}
+.rel-avoid{background:#feebed;color:#ad3448}
+@media(max-width:720px){.rel-form{grid-template-columns:1fr}}
