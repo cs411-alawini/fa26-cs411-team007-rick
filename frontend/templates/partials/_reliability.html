@@ -1,1 +1,15 @@
-<!-- Rick: reliability section. Wrap it in <section id="reliability-section">. -->
+<section id="reliability-section" class="search-section" aria-labelledby="reliability-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="reliability-title">Compare airlines on this route</h2>
+      <p>See which airline has historically been most reliable between two airports.</p>
+    </div>
+    <span class="data-pill">STORED PROCEDURE</span>
+  </div>
+  <form id="rel-form" class="rel-form">
+    <div class="field"><label for="rel-origin">Origin airport</label><input id="rel-origin" list="airport-options" placeholder="e.g. ORD" maxlength="10" autocomplete="off" /></div>
+    <div class="field"><label for="rel-dest">Destination airport</label><input id="rel-dest" list="airport-options" placeholder="e.g. LGA" maxlength="10" autocomplete="off" /></div>
+    <button type="submit" id="rel-submit" class="search-button">Compare</button>
+  </form>
+  <div id="rel-result"></div>
+</section>

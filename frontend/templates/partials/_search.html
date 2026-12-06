@@ -1,1 +1,13 @@
-<!-- Rick: search section. Wrap it in <section id="search-section">. -->
+<section id="keyword-section" class="search-section" aria-labelledby="keyword-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="keyword-title">Keyword search</h2>
+      <p>Find airports or airlines by name, city, or code.</p>
+    </div>
+  </div>
+  <form id="kw-form" class="kw-form">
+    <div class="field"><label for="kw-q">Search</label><input id="kw-q" placeholder="Airport, city or airline" maxlength="100" autocomplete="off" /></div>
+    <button type="submit" class="search-button">Search</button>
+  </form>
+  <div id="kw-result"></div>
+</section>
