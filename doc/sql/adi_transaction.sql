@@ -27,3 +27,17 @@ JOIN WEATHER_OBSERVATION w ON w.StationID = aws.StationID
      AND w.ObservationTime <  f.ScheduledDepartureUTC
 WHERE f.Cancelled = 1 OR f.ArrivalDelayMinutes >= 15
 GROUP BY a.AirportID;
+
+# second transaction advanced query that computes airports whose delay rate is above the overall average
+SELECT a.AirportID,
+       ROUND(100.0 * COUNT(*) /
+             (SELECT COUNT(*) FROM FLIGHT f2 WHERE f2.OriginAirportID = a.AirportID), 2) AS DelayRate
+FROM FLIGHT f
+JOIN AIRPORT a ON f.OriginAirportID = a.AirportID
+WHERE f.Cancelled = 1 OR f.ArrivalDelayMinutes >= 15
+GROUP BY a.AirportID
+HAVING DelayRate > (
+    SELECT 100.0 * COUNT(*) / (SELECT COUNT(*) FROM FLIGHT)
+    FROM FLIGHT
+    WHERE Cancelled = 1 OR ArrivalDelayMinutes >= 15
+);
